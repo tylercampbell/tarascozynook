@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ContactForm from '../components/ContactForm.astro';
+import Footer from '../components/Footer.astro';
 import Shelf from '../components/Shelf.astro';
 import SvgTop from '../components/SvgBorderTop.astro';
 import Offerings from '../data/offerings.json';
@@ -48,14 +48,13 @@ import peachImage from '../assets/peach.png';
         books: getBooksByFeaturedStatus(Offerings, true), 
         lazy: false 
       },
-      ...Object.keys(Offerings).map((categoryKey, index) => {
+      ...Object.keys(Offerings).map((categoryKey) => {
         const categoryData = Offerings[categoryKey];
         return {
           id: categoryData.name.replace(/\s+/g, '-').toLowerCase(),
           title: categoryData.name,
           books: getBooksByCategory(categoryData),
-          lazy: true,
-          colorIndex: index
+          lazy: true
         };
       })
     ].map((shelf, index, array) => {
@@ -66,6 +65,7 @@ import peachImage from '../assets/peach.png';
         <Shelf
           id={shelf.id}
           title={shelf.title}
+          featured={shelf.id === 'featured'}
           bgColorClass={colors[bgFgColorIndex].bg}
           fgColorClass={colors[bgFgColorIndex].fg}
           sawColorClass={index === array.length - 1 ? "fill-indigo-800" : colors[sawColorIndex].botBorder}
@@ -75,7 +75,7 @@ import peachImage from '../assets/peach.png';
       );
     })}
 
-    <ContactForm />
+    <Footer />
 
   </main>
 </Layout>
