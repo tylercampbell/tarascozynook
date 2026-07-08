@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@plugin '@tailwindcss/forms';
 
 @theme {
   --font-sans: "Nunito", "sans-serif";
@@ -17,22 +16,6 @@
   @apply
   leading-0 text-xl sm:hidden lg:block;
 }
-.form-label {
-  @apply
-  mb-2
-  text-sm sm:text-xl 
-  font-bold tracking-wider 
-  cursor-default;
-}
-.form-input {
-  @apply 
-  text-sm sm:text-xl
-  font-semibold tracking-wide 
-  bg-indigo-200/60 focus:bg-white 
-  rounded-lg border-none  
-  placeholder-indigo-700/80 focus:placeholder-transparent visited:placeholder-transparent
-  ;
-}
 .btn {
   @apply
   tracking-wider leading-snug shadow-xl cursor-pointer disabled:cursor-not-allowed disabled:shadow-transparent disabled:opacity-30;
@@ -40,14 +23,6 @@
 .btn-round {
   @apply
     rounded-full px-6 py-3 ring-4 border-b-4 font-bold;
-}
-.btn-green {
-  @apply
-  text-white 
-  bg-emerald-500 enabled:hover:bg-emerald-400 focus:bg-emerald-400 
-  border-b-teal-700/50 enabled:hover:border-teal-600/50 focus:border-b-teal-600/50 
-  shadow-emerald-400/50 enabled:hover:shadow-emerald-300 focus:shadow-emerald-300
-  ring-transparent enabled:hover:ring-teal-200 focus:ring-teal-200;
 }
 .btn-purple {
   @apply
